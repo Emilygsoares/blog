@@ -117,7 +117,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-
+# Localização dos arquivos enviados pelos usuários (uploads)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -130,3 +132,6 @@ MAILERS = {
 
 # Usa o model personalizado para o usuário
 AUTH_USER_MODEL = 'blog.User'
+
+# Página de destino para usuário não logado
+LOGIN_URL = 'home'
