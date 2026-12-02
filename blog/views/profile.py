@@ -19,9 +19,12 @@ def profile(request):
     posts = user.posts.order_by('-created_at')
 
     return render(request, 'profile.html', {
-        'user': user,
-        'posts': posts,
-    })
+    'user': user,
+    'posts': posts,
+
+    'page_title': f"Perfil de {user.username}"                                    
+
+})
 
 
 @login_required
@@ -48,10 +51,13 @@ def edit_profile(request):
 
     # Mostra o formulário ainda não enviado e preenchido
     return render(
-        request,
-        'edit_profile.html',
-        {'form': form}
-    )
+    request,
+    'edit_profile.html',
+    {
+        'form': form,
+        'page_title': f"Editar {user.username}"                                 
+    }
+)
 
     
 # view "especial" para mostrar mensagens de feedback na troca da senha
@@ -59,3 +65,8 @@ class PasswordChangeView(SuccessMessageMixin, BasePasswordChangeView):
     template_name = 'password/change.html'
     success_url = reverse_lazy('profile')
     success_message = 'Sua senha foi alterada com sucesso!'
+
+    def get_context_data(self, **kwargs):                                    
+        context = super().get_context_data(**kwargs)                         
+        context['page_title'] = 'Alterar Senha'                              
+        return context                                                       

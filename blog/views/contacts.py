@@ -41,4 +41,11 @@ def contacts(request):
                 'email': request.user.email,
             }
         form = ContactForm(initial=initial)
-    return render(request, 'contacts.html', {'form': form})
+    return render(
+        request,
+        'contacts.html',
+        {
+            'form': form,
+            'page_title': 'Faça Contato'                                             
+        }
+    )
