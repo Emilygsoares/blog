@@ -3,8 +3,8 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.core.validators import FileExtensionValidator
-from .models import User
-from .models import Contact
+from .models import User, Contact, Comment
+
 
 class ProfileForm(forms.ModelForm):
 
@@ -72,6 +72,7 @@ class RegisterForm(UserCreationForm):
         self.fields['password2'].widget.attrs.update({'class': 'form-control'})
         self.order_fields(['name', 'username', 'email', 'birth_date', 'image', 'metadata', 'password1', 'password2',])
 
+
 class ContactForm(forms.ModelForm):
     class Meta:
         model = Contact
@@ -82,3 +83,17 @@ class ContactForm(forms.ModelForm):
             'subject': forms.TextInput(attrs={'class': 'form-control', 'minlength': 3}),
             'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'minlength': 4}),
         }
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['text']
+        widgets = {
+            'text': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Escreva seu comentário...',
+            }),
+        }
+        labels = {'text': 'Seu comentário'}
