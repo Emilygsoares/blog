@@ -19,4 +19,5 @@ urlpatterns = [
     path('about_site/', views.about_site, name='about_site'),
     path('about_author/', views.about_author, name='about_author'),
     path('policies/', views.policies, name='policies'),
+    path('search/', views.search, name='search'),                      # Página de pesquisa
 ]

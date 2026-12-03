@@ -7,3 +7,4 @@ from .register import register
 from .about_site import about_site
 from .about_author import about_author
 from .policies import policies
+from .search import search
