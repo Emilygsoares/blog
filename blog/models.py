@@ -6,7 +6,7 @@ from django.utils import timezone
 from django.contrib.auth.models import AbstractUser, UserManager as BaseUserManager
 from django.templatetags.static import static
 import uuid
-from django.db.models import Q
+from django.db.models import Q, Count
 from datetime import timedelta
 
 
@@ -41,7 +41,8 @@ class User(AbstractUser):
     birth_date = models.DateField('Data de nascimento', null=True, blank=True)
 
     # Thumbnail
-    image = models.ImageField('Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
+    image = models.ImageField(
+        'Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
 
     # Dados adicionais
     metadata = models.TextField('Informações', null=True, blank=True)
@@ -50,7 +51,8 @@ class User(AbstractUser):
     is_deleted = models.BooleanField('Excluído', default=False)
 
     objects = UserManager()             # Por padrão, só 'User' não apagado
-    all_objects = models.Manager()      # Permite acesso irrestrito, incluindo 'User' apagado
+    # Permite acesso irrestrito, incluindo 'User' apagado
+    all_objects = models.Manager()
 
     # Se não tem imagem de perfil, usa a imagem padrão
     # Use `user.image_url` para esse recurso
@@ -123,7 +125,7 @@ class PostQuerySet(models.QuerySet):
         return self._prepare(exclude).filter(
             user=author
         ).order_by('-created_at')[:limit]
-    
+
     # X posts mais comentados
     def most_commented(self, limit=5, exclude=None):
         return self._prepare(exclude).annotate(
@@ -134,14 +136,24 @@ class PostQuerySet(models.QuerySet):
         ).filter(
             total_comments__gt=0
         ).order_by('-total_comments', '-created_at')[:limit]
-    
+
     # X posts mais vistos
     def most_viewed(self, limit=5, exclude=None, days=None):
         qs = self._prepare(exclude)
         if days:
             # Opcional: só posts criados nos últimos X dias
-            qs = qs.filter(created_at__gte=timezone.now() - timedelta(days=days))
-        return qs.order_by('-views', '-created_at')[:limit]    
+            qs = qs.filter(created_at__gte=timezone.now() -
+                           timedelta(days=days))
+        return qs.order_by('-views', '-created_at')[:limit]
+
+    # X posts menos vistos
+    def minus_viewed(self, limit=5, exclude=None, days=None):
+        qs = self._prepare(exclude)
+        if days:
+            # Opcional: só posts criados nos últimos X dias
+            qs = qs.filter(created_at__gte=timezone.now() -
+                           timedelta(days=days))
+        return qs.order_by('views', '-created_at')[:limit]
 
 
 class PostManager(models.Manager.from_queryset(PostQuerySet)):
@@ -176,7 +188,8 @@ class Post(models.Model):
     allow_comments = models.BooleanField('Permitir comentários', default=True)
 
     objects = PostManager()         # Por padrão, só posts não apagados
-    all_objects = models.Manager()  # Permite acesso irrestrito, incluindo posts apagados
+    # Permite acesso irrestrito, incluindo posts apagados
+    all_objects = models.Manager()
 
     class Meta:
         verbose_name = 'Post'
@@ -205,7 +218,8 @@ class Contact(models.Model):
     email = models.EmailField('E-mail')
     subject = models.CharField('Assunto', max_length=150)
     message = models.TextField('Mensagem')
-    status = models.CharField('Status', max_length=10, choices=STATUS_CHOICES, default='recebido')
+    status = models.CharField('Status', max_length=10,
+                              choices=STATUS_CHOICES, default='recebido')
     is_deleted = models.BooleanField('Apagado?', default=False)
 
     objects = ContactManager()        # padrão (Admin, views, etc.)
