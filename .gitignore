@@ -178,4 +178,9 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+venv/
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
 .env
