@@ -8,3 +8,4 @@ from .profile import profile, edit_profile, PasswordChangeView
 from .register import register
 from .about import about_site, about_owner, privacy
 from .search import search
+from .checklist import checklist

@@ -1,11 +1,11 @@
 {# blog\templates\home.html #}
 
 {% extends '_base.html' %}
-
+{% load static %}
 {% block content %}
 <section>
 
-    <h2 class="mb-4">Postagens</h2>
+    <h2 class="mb-4">Explore a Gestão da Qualidade</h2>
 
     <div class="alert alert-secondary p-2 text-end">
         <small><em>{{ total_posts }} postagens no total</em></small>
@@ -16,10 +16,10 @@
         {# Loop para iterar cada postagem #}
         {% for post in posts %}
 
-        <div class="pb-3 col-12 col-sm-6 col-lg-3">
+        <div class="pb-3 col-12 col-sm-6">
 
             <div class="card h-100">
-                <img class="card-img-top w-100" src="{{ post.thumbnail }}" alt="{{ post.title }}">
+                <img class="card-img-top w-100" src="{% static post.thumbnail %}" alt="{{ post.title }}">
                 <div class="card-body d-flex flex-column gap-3">
                     <h5 class="card-title">{{ post.title }}</h5>
                     <p class="card-text flex-grow-1">{{ post.summary }}</p>
@@ -39,6 +39,26 @@
         {% endfor %}
 
     </div>
+    
+    <div class="card bg-white shadow rounded border-0">
+        <div class="card-body">
+
+            <h5 class="card-title" style="color: #174EA6;">
+                Verifique a conformidade dos processos
+            </h5>
+
+            <p class="card-text"  style="color: #42546A;">
+                Acesse o checklist e realize uma verificação de qualidade.
+            </p>
+
+             <div class="d-flex justify-content-center">
+            <a href="{% url 'checklist' %}" class="btn btn-primary">
+                Acessar checklist 
+            </a>
+        </div>
+
+    </div>
+</div>
 
 </section>
 {% endblock %}

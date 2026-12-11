@@ -114,7 +114,7 @@ LOGIN_URL = 'home'
 
 SITE_ID = 1
 
-OWNERNAME = 'Joca da Silva'
+OWNERNAME = 'QualityCheck'
 
 VIEW_INTERVAL = 30
 
