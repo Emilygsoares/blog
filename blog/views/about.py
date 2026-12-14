@@ -5,7 +5,10 @@ def about_site(request):
     return render(
         request,
         'about_site.html',
-        {'page_title': 'Sobre o Site'}
+        {
+            'page_title': 'Sobre o Site',
+            'show_aside': False,  # Oculta a barra lateral
+        }
     )
 
 

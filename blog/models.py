@@ -180,7 +180,7 @@ class Post(models.Model):
     title = models.CharField('Título', max_length=127)
     summary = models.CharField('Resumo', max_length=255)
     created_at = models.DateTimeField('Criado em', default=timezone.now)
-    thumbnail = models.URLField('Miniatura (URL)')
+    thumbnail = models.CharField('Miniatura', max_length=255)
     textbody = models.TextField('Texto do post')
     views = models.IntegerField('Visualizações', default=0)
     is_active = models.BooleanField('Ativo', default=True)

@@ -8,7 +8,7 @@
 
     {% if post.thumbnail %}
     <div class="text-center">
-        <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded">
+        <img src="{% static post.thumbnail %}" alt="{{ post.title }}" class="w-100 rounded">
         <small class="d-block">{{ post.summary }}</small>
     </div>
     {% endif %}
@@ -22,7 +22,7 @@
             </em></small>
     </div>
 
-    <div>{{ post.textbody|safe }}</div>
+    <div>{{ post.textbody|linebreaks }}</div>
 
 </article>
 
