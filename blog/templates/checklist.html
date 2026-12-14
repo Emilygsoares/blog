@@ -1,0 +1,138 @@
+
+{% extends '_base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h2>Checklist de Inspeção</h2>
+        <p class="text-muted">
+            Controle de qualidade - Inspeção de pneus
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- IDENTIFICAÇÃO DO FUNCIONÁRIO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5>Identificação do responsável</h5>
+            </div>
+
+            <div class="card-body">
+                <p><strong>Funcionário:</strong>
+                    {{ funcionario.nome }}</p>
+
+                <p><strong>Matrícula:</strong>
+                    {{ funcionario.matricula }}</p>
+
+                <p><strong>Setor:</strong>
+                    {{ funcionario.setor }}</p>
+
+                <p><strong>Unidade:</strong>
+                    {{ funcionario.unidade }}</p>
+            </div>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO PRODUTO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5>Identificação do produto</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Produto</label>
+                    <input type="text" name="produto"
+                        class="form-control"
+                        value="Pneu automotivo" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Número do lote</label>
+                    <input type="text" name="lote"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Medida do pneu</label>
+                    <input type="text" name="medida"
+                        class="form-control"
+                        placeholder="Ex.: 175/70 R14" required>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ITENS DE INSPEÇÃO -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5>Itens de inspeção</h5>
+            </div>
+
+            <div class="card-body">
+
+                {% with itens="lateral,banda,acabamento,deformacao,lote" %}
+                {% endwith %}
+
+                {% for item in itens_inspecao %}
+                <div class="border rounded p-3 mb-3">
+
+                    <p><strong>{{ item.nome }}</strong></p>
+
+                    {% for opcao in opcoes_inspecao %}
+                    <div class="form-check">
+                        <input class="form-check-input"
+                            type="radio"
+                            name="item_{{ item.id }}"
+                            value="{{ opcao }}"
+                            required>
+
+                        <label class="form-check-label">
+                            {{ opcao }}
+                        </label>
+                    </div>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- OBSERVAÇÕES -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5>Observações</h5>
+            </div>
+
+            <div class="card-body">
+                <textarea name="observacoes"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Descreva as irregularidades encontradas..."></textarea>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+
+            <button type="reset"
+                class="btn btn-outline-secondary">
+                Limpar
+            </button>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-clipboard-check"></i>
+                Finalizar inspeção
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
