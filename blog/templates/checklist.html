@@ -6,13 +6,13 @@
 <div class="container py-4">
 
     <div class="text-center mb-4">
-        <h2>Checklist de Inspeção</h2>
+        <h2>Checklist de Inspeção de Conformidade</h2>
         <p class="text-muted">
-            Controle de qualidade - Inspeção de pneus
+            Controle de qualidade - Avaliação de produtos e materiais
         </p>
     </div>
 
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
 
         <!-- IDENTIFICAÇÃO DO FUNCIONÁRIO -->
@@ -23,7 +23,7 @@
 
             <div class="card-body">
                 <p><strong>Funcionário:</strong>
-                    {{ funcionario.nome }}</p>
+                    {{ funcionario.name }}</p>
 
                 <p><strong>Matrícula:</strong>
                     {{ funcionario.matricula }}</p>
@@ -36,47 +36,78 @@
             </div>
         </div>
 
-        <!-- IDENTIFICAÇÃO DO PRODUTO -->
+        <!-- IDENTIFICAÇÃO DO OBJETO DA INSPEÇÃO -->
         <div class="card shadow-sm mb-4">
             <div class="card-header">
-                <h5>Identificação do produto</h5>
+                <h5>Identificação do objeto da inspeção</h5>
             </div>
 
             <div class="card-body">
 
                 <div class="mb-3">
-                    <label class="form-label">Produto</label>
+                    <label class="form-label">Item inspecionado</label>
                     <input type="text" name="produto"
                         class="form-control"
-                        value="Pneu automotivo" readonly>
+                        placeholder="Informe o produto ou material inspecionado"
+                        required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Número do lote</label>
+                    <label class="form-label">Código de identificação</label>
                     <input type="text" name="lote"
-                        class="form-control" required>
+                        class="form-control"
+                        placeholder="Informe o lote ou código de identificação"
+                        required>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Medida do pneu</label>
+                    <label class="form-label">Características ou especificações</label>
                     <input type="text" name="medida"
                         class="form-control"
-                        placeholder="Ex.: 175/70 R14" required>
+                        placeholder="Descreva as características ou especificações"
+                        required>
                 </div>
 
             </div>
         </div>
 
-        <!-- ITENS DE INSPEÇÃO -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header">
-                <h5>Itens de inspeção</h5>
-            </div>
+        <!-- REGISTRO FOTOGRÁFICO -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h5>Registro fotográfico</h5>
+        </div>
+
+        <div class="card-body">
+
+            <p class="text-muted">
+             Anexe fotografias do produto ou material inspecionado
+             para documentar as condições encontradas.
+            </p>
+
+            <div class="mb-3">
+             <label for="fotos" class="form-label">
+             Fotografias da inspeção
+            </label>
+
+            <input
+                type="file"
+                name="fotos"
+                id="fotos"
+                class="form-control"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+            >
+
+            <small class="text-muted">
+                Você pode selecionar várias imagens.
+                Formatos aceitos: JPG, PNG e WEBP.
+            </small>
+             </div>
+
+        </div>
+    </div>
 
             <div class="card-body">
-
-                {% with itens="lateral,banda,acabamento,deformacao,lote" %}
-                {% endwith %}
 
                 {% for item in itens_inspecao %}
                 <div class="border rounded p-3 mb-3">
@@ -106,14 +137,14 @@
         <!-- OBSERVAÇÕES -->
         <div class="card shadow-sm mb-4">
             <div class="card-header">
-                <h5>Observações</h5>
+                <h5>Registro de observações</h5>
             </div>
 
             <div class="card-body">
                 <textarea name="observacoes"
                     class="form-control"
                     rows="4"
-                    placeholder="Descreva as irregularidades encontradas..."></textarea>
+                    placeholder="Descreva as não conformidades encontradas ou outras observações..."></textarea>
             </div>
         </div>
 

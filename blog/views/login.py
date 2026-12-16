@@ -1,4 +1,3 @@
-# blog/views/login.py
 
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib import messages
@@ -6,18 +5,22 @@ from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
+
 def login_view(request):
-    # Se o form não foi enviado
+
+    # Se o formulário não foi enviado
     if request.method != 'POST':
         return redirect('home')
 
     username = request.POST.get('username')
     password = request.POST.get('password')
+
     user = authenticate(
         request,
         username=username,
         password=password
     )
+
     next_url = request.POST.get('next') or reverse('home')
 
     if not url_has_allowed_host_and_scheme(
@@ -29,10 +32,20 @@ def login_view(request):
 
     if user is not None:
         auth_login(request, user)
+
+        # Primeiro acesso: exige troca da senha
+        if user.deve_trocar_senha:
+            messages.info(
+                request,
+                'Este é seu primeiro acesso. Altere sua senha para continuar.'
+            )
+            return redirect('password_change')
+
         messages.success(
             request,
             'Login realizado com sucesso!'
         )
+
     else:
         messages.error(
             request,

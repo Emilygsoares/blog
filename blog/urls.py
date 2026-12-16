@@ -8,7 +8,6 @@ urlpatterns = [
     path('contacts/', views.contacts, name='contacts'),
     path('post/<int:id>/', views.post_detail, name='post_detail'),
     path('login/', views.login_view, name='login'),
-    path('register/', views.register, name='register'),
     path('profile/', views.profile, name='profile'),
     path('profile/edit/', views.edit_profile, name='edit_profile'),
     path(

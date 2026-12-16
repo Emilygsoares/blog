@@ -15,16 +15,16 @@ def profile(request):
     # Usuário autenticado
     user = request.user
 
-    # Postagens válidas do usuário, da mais recente para a mais antiga
-    posts = user.posts.order_by('-created_at')
+    # Inspeções realizadas pelo funcionário logado
+    inspecoes = user.inspecoes.order_by('-data_inspecao')
 
     return render(request, 'profile.html', {
     'user': user,
-    'posts': posts,
-
-    'page_title': f"Perfil de {user.username}"                                    
-
+    'inspecoes': inspecoes,
+    'page_title': f"Perfil de {user.username}",
+    'show_aside': False,
 })
+
 
 
 @login_required
@@ -66,7 +66,18 @@ class PasswordChangeView(SuccessMessageMixin, BasePasswordChangeView):
     success_url = reverse_lazy('profile')
     success_message = 'Sua senha foi alterada com sucesso!'
 
-    def get_context_data(self, **kwargs):                                    
-        context = super().get_context_data(**kwargs)                         
-        context['page_title'] = 'Alterar Senha'                              
-        return context                                                       
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['page_title'] = 'Alterar Senha'
+        return context
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+
+        user = self.request.user
+
+        if user.deve_trocar_senha:
+            user.deve_trocar_senha = False
+            user.save(update_fields=['deve_trocar_senha'])
+
+        return response                                                       

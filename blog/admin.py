@@ -39,7 +39,7 @@ def soft_delete(modeladmin, request, queryset):
 class CustomUserCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ('username', 'name', 'email')
+        fields = ('username', 'name', 'email', 'matricula', 'setor','unidade')
 
 
 class CustomUserChangeForm(UserChangeForm):
@@ -52,21 +52,23 @@ class UserAdmin(OnlySuperuserDeleteMixin, BaseUserAdmin):
     form = CustomUserChangeForm
     add_form = CustomUserCreationForm
 
-    list_display = ('username', 'name', 'email', 'is_staff', 'is_active', 'is_deleted',)
+    list_display = ('username', 'name', 'email', 'is_staff', 'is_active', 'is_deleted', 'matricula', 'setor', 'unidade', )
     list_filter = ('is_staff', 'is_active', 'is_deleted',)
     search_fields = ('username', 'name', 'email')
     ordering = ('username',)
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
         ('Informações pessoais', {'fields': ('name', 'email', 'birth_date', 'image', 'metadata')}),
+        ('Identificação do funcionário', {'fields': ('matricula', 'setor', 'unidade',)}),
+        ('Acesso inicial', {'fields': ('deve_trocar_senha',)}),
         ('Permissões', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions',)}),
         ('Datas importantes', {'fields': ('last_login', 'date_joined')}),
         ('Exclusão', {'fields': ('is_deleted',)}),
     )
     add_fieldsets = (
-        (None, {'classes': ('wide',), 'fields': ('username', 'name', 'email', 'password1', 'password2'), }),
-    )
-
+    (None, {'classes': ('wide',), 'fields': ( 'username','name','email','matricula','setor', 'unidade','password1', 'password2', ),
+    }),
+)
     def get_queryset(self, request):
         if request.user.is_superuser:
             return User.all_objects.all()                  # Superusuário vê também os apagados
@@ -81,12 +83,21 @@ class UserAdmin(OnlySuperuserDeleteMixin, BaseUserAdmin):
             readonly += ['is_staff', 'is_superuser', 'user_permissions']
         return readonly
 
+    def save_model(self, request, obj, form, change):
+        # Funcionário novo deve trocar a senha no primeiro acesso
+        if not change:
+            obj.deve_trocar_senha = True
+
+        super().save_model(request, obj, form, change)
+
     def save_related(self, request, form, formsets, change):
-        super().save_related(request, form, formsets, change)   # grava os grupos
+        super().save_related(request, form, formsets, change)
+
         user = form.instance
+
         if not user.is_superuser:
-            # Está em algum grupo => acessa o Admin. Sem grupo => não acessa.
             should_be_staff = user.groups.exists()
+
             if user.is_staff != should_be_staff:
                 user.is_staff = should_be_staff
                 user.save(update_fields=['is_staff'])

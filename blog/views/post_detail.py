@@ -81,8 +81,9 @@ def post_detail(request, id):
         return redirect(request.path)
 
     return render(request, 'post_detail.html', {
-        'post': post,
-        'comments': comments,
-        'form': form,
-        'page_title': post.title
+    'post': post,
+    'comments': comments,
+    'form': form,
+    'page_title': post.title,
+    'show_aside': False,
     })

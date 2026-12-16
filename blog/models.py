@@ -43,12 +43,21 @@ class User(AbstractUser):
     # Thumbnail
     image = models.ImageField(
         'Foto de perfil', upload_to=profile_image_path, null=True, blank=True)
+    
+    matricula = models.CharField('Matrícula', max_length=20, unique=True, null=True, blank=True)
+    
+    setor = models.CharField('Setor', max_length=100, blank=True, null=True)
+
+    unidade = models.CharField('Unidade',max_length=100, blank=True, null=True)
 
     # Dados adicionais
     metadata = models.TextField('Informações', null=True, blank=True)
 
     # Soft delete
     is_deleted = models.BooleanField('Excluído', default=False)
+
+    # Controle de primeiro acesso
+    deve_trocar_senha = models.BooleanField('Deve trocar a senha',default=False)
 
     objects = UserManager()             # Por padrão, só 'User' não apagado
     # Permite acesso irrestrito, incluindo 'User' apagado
@@ -263,3 +272,46 @@ class Comment(models.Model):
 
     def __str__(self):
         return f'{self.user} em "{self.post}" ({self.created_at:%d/%m/%Y})'
+    
+
+class Inspecao(models.Model):
+
+    # Funcionário responsável pela inspeção
+    funcionario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='inspecoes',
+        verbose_name='Funcionário'
+    )
+
+    # Identificação do produto
+    produto = models.CharField('Produto', max_length=100)
+    lote = models.CharField('Número do lote', max_length=100)
+    medida = models.CharField('Medida do pneu', max_length=50)
+
+    # Respostas dos itens de inspeção
+    respostas = models.JSONField(
+        'Respostas da inspeção',
+        default=dict,
+        blank=True
+    )
+
+    # Observações
+    observacoes = models.TextField(
+        'Observações',
+        blank=True
+    )
+
+    # Data e hora do registro
+    data_inspecao = models.DateTimeField(
+        'Data da inspeção',
+        auto_now_add=True
+    )
+
+    class Meta:
+        verbose_name = 'Inspeção'
+        verbose_name_plural = 'Inspeções'
+        ordering = ['-data_inspecao']
+
+    def __str__(self):
+        return f'Inspeção {self.pk} - {self.funcionario.name}'

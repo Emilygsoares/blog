@@ -24,7 +24,8 @@ urlpatterns = [
             template_name='password/reset.html',
             email_template_name='password/reset_email.html',
             subject_template_name='password/reset_subject.txt',
-            extra_context={'page_title': 'Recuperar Senha'}
+            extra_context={'page_title': 'Recuperar Senha','show_aside': False,}
+            
         ),
         name='password_reset'
     ),
@@ -32,7 +33,7 @@ urlpatterns = [
         'password-reset/done/',
         auth_views.PasswordResetDoneView.as_view(
             template_name='password/reset_done.html',
-            extra_context={'page_title': 'E-mail Enviado'}
+            extra_context={'page_title': 'E-mail Enviado','show_aside': False,}
         ),
         name='password_reset_done'
     ),
@@ -40,7 +41,7 @@ urlpatterns = [
         'password-reset/confirm/<uidb64>/<token>/',
         auth_views.PasswordResetConfirmView.as_view(
             template_name='password/reset_confirm.html',
-            extra_context={'page_title': 'Definir Nova Senha'}
+            extra_context={'page_title': 'Definir Nova Senha', 'show_aside': False,}
         ),
         name='password_reset_confirm'
     ),
@@ -48,7 +49,7 @@ urlpatterns = [
         'password-reset/complete/',
         auth_views.PasswordResetCompleteView.as_view(
             template_name='password/reset_complete.html',
-            extra_context={'page_title': 'Senha Redefinida'}
+            extra_context={'page_title': 'Senha Redefinida', 'show_aside': False,}
         ),
         name='password_reset_complete'
     ),

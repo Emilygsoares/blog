@@ -97,3 +97,40 @@ class CommentForm(forms.ModelForm):
             }),
         }
         labels = {'text': 'Seu comentário'}
+
+
+class ChecklistForm(forms.Form):
+    produto = forms.CharField(
+        label='Produto ou material',
+        max_length=100,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Informe o produto ou material'
+        })
+    )
+
+    lote = forms.CharField(
+        label='Número do lote',
+        max_length=100,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Informe o lote'
+        })
+    )
+
+    medida = forms.CharField(
+        label='Especificação do produto',
+        max_length=100,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Informe a dimensão, modelo ou código'
+        })
+    )
+
+    observacoes = forms.CharField(
+        label='Observações',
+        required=False,
+        widget=forms.Textarea(attrs={
+            'class': 'form-control'
+        })
+    )
