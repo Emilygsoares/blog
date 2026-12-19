@@ -15,7 +15,6 @@
                 }
             } catch (e) { /* localStorage indisponível: segue com o padrão */ }
         })();
-
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
@@ -89,27 +88,20 @@
 
 </li>
 
-<!-- Separador -->
-<li class="nav-item">
-    <hr class="dropdown-divider">
-</li>
 
-<!-- Alternar tema -->
-<li class="nav-item">
+  <li><hr class="dropdown-divider"></li>
 
-    <button
-        type="button"
-        class="nav-link"
-        id="themeToggle"
-    >
-        <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+    <li>
 
-        <span id="themeToggleText">
-            Tema claro
-        </span>
-    </button>
+        <button type="button" class="dropdown-item" id="themeToggle">
 
-</li>
+            <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+
+            <span id="themeToggleText">Tema claro</span>
+
+        </button>
+
+    </li>
 
                     {% if user.is_staff %}
                     <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" target="_blank">Admin</a>
