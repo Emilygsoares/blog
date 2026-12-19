@@ -30,78 +30,75 @@
 <body data-show-login="{% if request.GET.next %}true{% else %}false{% endif %}"
     class="px-2 min-vh-100 d-flex flex-column">
 
+    
+
     <nav class="container navbar navbar-expand-md navbar-dark fixed-top mx-auto rounded-bottom"
-     style="background-color:#071F49">
+        style="background-color:#071F49">
         <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'img/favicon.png' %}"
-         alt="Logo QualityCheck"
-         width="35"
-         height="35"></a>
+                    alt="Logo QualityCheck" width="35" height="35"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar"><span
                     class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="mynavbar">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'checklist' %}">Iniciar Checklist</a></li>
-                    
-<!-- Menu Sobre -->
-<li class="nav-item dropdown">
 
-    <a
-        class="nav-link dropdown-toggle"
-        href="#"
-        role="button"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-    >
-        Sobre
-    </a>
+                    <!-- Menu Sobre -->
+                    <li class="nav-item dropdown">
 
-    <ul class="dropdown-menu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Sobre
+                        </a>
 
-        <li>
-            <a class="dropdown-item" href="{% url 'contacts' %}">
-                <i class="bi bi-envelope"></i>
-                Fale conosco
-            </a>
-        </li>
+                        <ul class="dropdown-menu">
 
-        <li>
-            <a class="dropdown-item" href="{% url 'about_site' %}">
-                <i class="bi bi-info-circle"></i>
-                Sobre a gente
-            </a>
-        </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'contacts' %}">
+                                    <i class="bi bi-envelope"></i>
+                                    Fale conosco
+                                </a>
+                            </li>
 
-        <li>
-            <hr class="dropdown-divider">
-        </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'about_site' %}">
+                                    <i class="bi bi-info-circle"></i>
+                                    Sobre a gente
+                                </a>
+                            </li>
 
-        <li>
-            <a class="dropdown-item" href="{% url 'privacy' %}">
-                <i class="bi bi-shield-lock"></i>
-                Políticas de privacidade
-            </a>
-        </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
 
-    </ul>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'privacy' %}">
+                                    <i class="bi bi-shield-lock"></i>
+                                    Políticas de privacidade
+                                </a>
+                            </li>
 
-</li>
+                        </ul>
+
+                    </li>
 
 
-  <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
 
-    <li>
+                    <li>
 
-        <button type="button" class="dropdown-item" id="themeToggle">
+                        <button type="button" class="dropdown-item" id="themeToggle">
 
-            <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+                            <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
 
-            <span id="themeToggleText">Tema claro</span>
+                            <span id="themeToggleText">Tema claro</span>
 
-        </button>
+                        </button>
 
-    </li>
+                    </li>
 
                     {% if user.is_staff %}
                     <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}" target="_blank">Admin</a>
@@ -145,14 +142,12 @@
         </div>
     </nav>
 
-   <header class="container rounded mx-auto p-0"
-        style="margin-top: 80px;">
+    <header class="container rounded mx-auto p-0" style="margin-top: 80px;">
 
-    <img src="{% static 'img/banner.png' %}"
-         alt="QualityCheck - Qualidade em cada detalhe"
-         class="img-fluid w-100 d-block rounded">
+        <img src="{% static 'img/banner.png' %}" alt="QualityCheck - Qualidade em cada detalhe"
+            class="img-fluid w-100 d-block rounded">
 
-</header>
+    </header>
 
     <main class="container d-flex flex-column flex-md-row p-0 flex-grow-1 gap-3">
         <div class="main-article-section bg-light p-3 flex-fill flex-grow-1">
@@ -175,34 +170,33 @@
         {% endif %}
     </main>
 
-   <footer class="container text-light rounded-top p-4"
-        style="background-color: #071F49;">
+    <footer class="container text-light rounded-top p-4" style="background-color: #071F49;">
 
-    <div class="text-center">
+        <div class="text-center">
 
-        <h5 class="fw-bold">
-            <i class="bi bi-shield-check"></i>
-            QualityCheck
-        </h5>
+            <h5 class="fw-bold">
+                <i class="bi bi-shield-check"></i>
+                QualityCheck
+            </h5>
 
-        <p class="mb-2">
-            Qualidade em cada detalhe.
-        </p>
+            <p class="mb-2">
+                Qualidade em cada detalhe.
+            </p>
 
-        <p class="small">
-            Plataforma demonstrativa voltada à gestão da qualidade,
-            identificação de não conformidades e melhoria contínua.
-        </p>
+            <p class="small">
+                Plataforma demonstrativa voltada à gestão da qualidade,
+                identificação de não conformidades e melhoria contínua.
+            </p>
 
-        <hr>
+            <hr>
 
-        <p class="small mb-0">
-            © 2026 QualityCheck. Todos os direitos reservados.
-        </p>
+            <p class="small mb-0">
+                © 2026 QualityCheck. Todos os direitos reservados.
+            </p>
 
-    </div>
+        </div>
 
-</footer>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -216,10 +210,10 @@
                 </div>
                 <div class="modal-body">
                     <p class="text-center text-muted mb-4">
-                     Faça seu login e dê o primeiro passo para identificar não conformidades e promover a excelência!
+                        Faça seu login e dê o primeiro passo para identificar não conformidades e promover a excelência!
                     </p>
 
-                        <form method="POST" action="{% url 'login' %}">
+                    <form method="POST" action="{% url 'login' %}">
                         {% csrf_token %}
                         <input type="hidden" name="next" value="{{ request.GET.next|default:request.get_full_path }}">
                         <div class="mb-3">
