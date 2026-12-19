@@ -72,8 +72,9 @@ class User(AbstractUser):
         return static('img/anonimous.jpg')
 
     class Meta:
-        verbose_name = 'Usuário'
-        verbose_name_plural = 'Usuários'
+        db_table = 'blog_funcionario'
+        verbose_name = 'Funcionário'
+        verbose_name_plural = 'Funcionários'
 
     def save(self, *args, **kwargs):
 
@@ -276,7 +277,7 @@ class Comment(models.Model):
 
 class Inspecao(models.Model):
 
-    # Funcionário responsável pela inspeção
+    # Funcionário responsável
     funcionario = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
@@ -284,12 +285,28 @@ class Inspecao(models.Model):
         verbose_name='Funcionário'
     )
 
-    # Identificação do produto
-    produto = models.CharField('Produto', max_length=100)
-    lote = models.CharField('Número do lote', max_length=100)
-    medida = models.CharField('Medida do pneu', max_length=50)
+    # Identificação do item
+    item_inspecionado = models.CharField(
+        'Item inspecionado',
+        max_length=100,
+        blank=True,
+        default=''
+    )
 
-    # Respostas dos itens de inspeção
+    codigo_identificacao = models.CharField(
+        'Código de identificação',
+        max_length=100,
+        blank=True,
+        default=''
+    )
+
+    caracteristicas = models.CharField(
+        'Características',
+        blank=True,
+        default=''
+    )
+
+    # Respostas do checklist
     respostas = models.JSONField(
         'Respostas da inspeção',
         default=dict,
@@ -302,7 +319,7 @@ class Inspecao(models.Model):
         blank=True
     )
 
-    # Data e hora do registro
+    # Data e hora
     data_inspecao = models.DateTimeField(
         'Data da inspeção',
         auto_now_add=True
@@ -315,3 +332,29 @@ class Inspecao(models.Model):
 
     def __str__(self):
         return f'Inspeção {self.pk} - {self.funcionario.name}'
+
+class FotoInspecao(models.Model):
+
+    inspecao = models.ForeignKey(
+        Inspecao,
+        on_delete=models.CASCADE,
+        related_name='fotos',
+        verbose_name='Inspeção'
+    )
+
+    imagem = models.ImageField(
+        'Fotografia',
+        upload_to='inspecoes/%Y/%m/'
+    )
+
+    data_upload = models.DateTimeField(
+        'Data do envio',
+        auto_now_add=True
+    )
+
+    class Meta:
+        verbose_name = 'Foto da inspeção'
+        verbose_name_plural = 'Fotos das inspeções'
+
+    def __str__(self):
+        return f'Foto da inspeção {self.inspecao_id}'
