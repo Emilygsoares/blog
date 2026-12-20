@@ -32,6 +32,81 @@ body>footer { margin-top: .7rem; }
     border-color: #12366B;
     color: #ffffff;
 }
+.titulo-secao {
+    border-left: 5px solid #183b65;
+    padding-left: 10px;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Tamanho do carrossel */
+#demo .carousel-item {
+    height: 320px;
+}
+
+#demo .carousel-item img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+/* Bolinhas dos indicadores */
+#demo .carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    margin: 0 5px;
+}
+
+/* Espaçamento dos indicadores */
+#demo .carousel-indicators {
+    margin-bottom: 12px;
+}
+/* Padroniza a altura de todos os slides */
+#demo .carousel-item {
+    height: 214px;
+}
+
+/* Imagens ocupam toda a área do slide */
+#demo .carousel-item img {
+    width: 100%;
+    height: 214px;
+    object-fit: cover;
+}
+
+/* Card de checklist */
+#demo .checklist-slide {
+    width: 100%;
+    height: 214px !important;
+    min-height: 214px;
+    box-sizing: border-box;
+}
+.checklist-image {
+    height: 214px;
+    width: 100%;
+
+    background:
+        url("../img/banner2.png")
+        center / cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 5px;
+}
+
+.checklist-image .btn {
+    background-color: #193e68;
+    border-color: #193e68;
+    padding: 10px 22px;
+}
+
+.checklist-image .btn:hover {
+    background-color: #2864dc;
+    border-color: #2864dc;
+}
 @media screen and (min-width: 576px) {
     /* sm */
     .auto-width { width: 90%; }

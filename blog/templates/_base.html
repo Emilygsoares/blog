@@ -105,10 +105,68 @@
 
     <header class="container rounded mx-auto p-0" style="margin-top: 80px;">
 
-        <img src="{% static 'img/banner.png' %}" alt="QualityCheck - Qualidade em cada detalhe"
-            class="img-fluid w-100 d-block rounded">
+        
 
-    </header>
+{% load static %}
+
+<!-- Carousel -->
+<div id="demo" class="carousel slide mb-4" data-bs-ride="carousel">
+
+    <!-- Indicadores -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="0"
+            class="active" aria-current="true"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Imagens estáticas -->
+    <div class="carousel-inner rounded">
+
+        <div class="carousel-item active">
+            <img src="{% static 'img/banner1.png' %}"
+                 alt="Qualidade que impulsiona resultados"
+                 class="d-block w-100">
+        </div>
+
+        <div class="carousel-item">
+
+    <div class="checklist-image">
+
+        <a href="{% url 'checklist' %}"
+           class="btn btn-primary rounded-pill">
+            <i class="bi bi-clipboard-check me-1"></i>
+            Acessar checklist
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+        <div class="carousel-item">
+            <img src="{% static 'img/banner-3.png' %}"
+                 alt="Imagem 3"
+                 class="d-block w-100">
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Setas laterais -->
+    <button class="carousel-control-prev" type="button"
+        data-bs-target="#demo" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+        data-bs-target="#demo" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
 
     <main class="container d-flex flex-column flex-md-row p-0 flex-grow-1 gap-3">
         <div class="main-article-section bg-body p-3 flex-fill flex-grow-1">
